@@ -70,16 +70,12 @@ function calculateLoanSchedule(loanAmount, yearlyInterest, months, partPaymentFr
 
     // check if a part payment was made in the current month
     if (partPaymentMade) {
-      // increase the principal by the part payment
-      principal += partPaymentMade;
-      // reduce the remaining loan amount by the part payment
-      remainingLoanAmount -= partPaymentMade;
       // increase the total part payment by the part payment
       totalPartPayment += partPaymentMade;
     }
 
-    // reduce the remaining loan amount by the principal
-    remainingLoanAmount -= principal;
+    // reduce the remaining loan amount by the principal and part payment
+    remainingLoanAmount -= (principal + partPaymentMade);
 
     // if the remaining loan amount is less than or equal to 0, make adjustments
     if (remainingLoanAmount <= 0) {
